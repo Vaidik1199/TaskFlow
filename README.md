@@ -1,146 +1,212 @@
-
 # TaskFlow – Task & Team Collaboration Management
 
-TaskFlow is a full-stack web application designed to help teams organize projects, assign tasks, and track work progress through a role-based dashboard.
+A full-stack project and task management application built to help teams organize projects, assign responsibilities, and track work progress through a role-based workspace.
 
-## Features
+## 🚀 Live Demo
+
+**Live Application:** [https://taskflowvhc.vercel.app/](https://taskflowvhc.vercel.app/)
+
+**GitHub Repository:** [https://github.com/Vaidik1199/TaskFlow](https://github.com/Vaidik1199/TaskFlow)
+
+---
+
+## 📌 Overview
+
+TaskFlow provides a centralized workspace where administrators, managers, and team members can collaborate on projects and tasks.
+
+Users can create projects, assign tasks, monitor progress, and view dashboard statistics according to their access permissions.
+
+The application is built using Next.js, TypeScript, and Supabase, with PostgreSQL as its database.
+
+## ✨ Features
 
 - User registration and login
 - Role-based access for Admin, Manager, and Team Member
 - Dashboard with project and task statistics
-- Create and delete projects
-- Create and assign tasks to team members
-- Update task status (Pending, In Progress, Completed)
-- Search and filter tasks
-- Set task due dates
-- Responsive dashboard interface
-- Protected data access using Supabase Row Level Security (RLS)
+- Project creation, editing, and deletion
+- Task creation, editing, deletion, and assignment
+- Task status management
+- Task due dates
+- Search and status-based filtering
+- Team member overview
+- Responsive interface for different screen sizes
+- Protected database access using Supabase Row Level Security (RLS)
 
-## Technology Stack
+## 🛠️ Technology Stack
 
-**Frontend**
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Lucide React
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Icons | Lucide React |
+| Authentication | Supabase Auth |
+| Database | Supabase PostgreSQL |
+| Authorization | Supabase Row Level Security |
+| Deployment | Vercel |
+| Version Control | Git and GitHub |
 
-**Backend and Database**
-- Supabase Authentication
-- Supabase PostgreSQL
-- Supabase Row Level Security
-
-## User Roles
+## 👥 User Roles and Permissions
 
 | Role | Permissions |
 |---|---|
-| Administrator | Manage projects, create and assign tasks, manage users |
-| Manager | Manage projects and tasks, assign tasks |
-| Team Member | View assigned tasks and update task status |
+| Administrator | Manage projects, create and assign tasks, and access permitted team information |
+| Manager | Create and manage projects and tasks, assign tasks to team members |
+| Team Member | View assigned tasks and update their task status |
 
-## Database Structure
+Access to application data is additionally controlled through database-level Row Level Security policies.
 
-The application uses three main tables:
+## 🗄️ Database Structure
 
-### profiles
-- id – Primary key linked to Supabase Auth users
-- full_name – User's name
-- role – User role
-- created_at – Account creation timestamp
+TaskFlow uses three main relational tables.
 
-### projects
-- id – Primary key
-- name – Project name
-- description – Project description
-- status – Project status
-- created_by – User who created the project
-- created_at – Creation timestamp
+### 1. Profiles
 
-### tasks
-- id – Primary key
-- title – Task title
-- description – Task description
-- project_id – Foreign key referencing projects
-- assigned_to – Foreign key referencing profiles
-- created_by – User who created the task
-- status – Task progress status
-- due_date – Task deadline
-- created_at – Creation timestamp
+Stores additional information associated with authenticated users.
 
-## Project Setup
+- `id` – Primary key linked to Supabase Auth
+- `full_name` – User's full name
+- `role` – User role
+- `created_at` – Account creation timestamp
+
+### 2. Projects
+
+Stores project information.
+
+- `id` – Primary key
+- `name` – Project name
+- `description` – Project description
+- `status` – Project status
+- `created_by` – User who created the project
+- `created_at` – Creation timestamp
+
+### 3. Tasks
+
+Stores tasks associated with projects and team members.
+
+- `id` – Primary key
+- `title` – Task title
+- `description` – Task description
+- `project_id` – Foreign key referencing projects
+- `assigned_to` – Foreign key referencing profiles
+- `created_by` – User who created the task
+- `status` – Task progress status
+- `due_date` – Task deadline
+- `created_at` – Creation timestamp
+
+**Relationships:**
+- One project can contain multiple tasks.
+- A team member can be assigned multiple tasks.
+- Each task belongs to a project and can be assigned to a team member.
+
+## ⚙️ Getting Started
+
+Follow these steps to run TaskFlow locally.
 
 ### Prerequisites
+
+Make sure you have installed:
+
 - Node.js
 - npm
-- Supabase account
+- A Supabase account
 
-### Installation
-
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd taskflow
+git clone https://github.com/Vaidik1199/TaskFlow.git
+cd TaskFlow
+```
+
+### 2. Install Dependencies
+
+```bash
 npm install
 ```
 
-### Environment Variables
+### 3. Configure Environment Variables
 
-Create a `.env.local` file in the project root:
+Create a `.env.local` file in the root directory.
+
+Add your Supabase project credentials:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_PROJECT_URL
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 ```
 
-Add your own Supabase project credentials. Never commit environment files or secret keys.
+Replace the placeholder values with your own Supabase project URL and publishable key.
 
-### Run Locally
+**Important:** Never commit `.env.local` or expose private service-role keys.
+
+### 4. Configure the Database
+
+- Create a Supabase project.
+- Open the Supabase SQL Editor.
+- Execute the SQL setup script provided in `database/schema.sql`.
+- Configure the required environment variables.
+
+### 5. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+Open the following URL in your browser:
 
-## Testing Performed
+[http://localhost:3000](http://localhost:3000)
+
+## 🧪 Testing
+
+The following application workflows have been manually tested:
 
 - User registration and login
 - Project creation and deletion
 - Task creation and assignment
 - Task status updates by team members
-- Role-based interface permissions
+- Role-based access and permissions
 - Dashboard statistics
 - Task search and filtering
 
-## Security
+Detailed test cases are available in `docs/test-cases.md`.
 
-- Supabase Authentication for user authentication
-- PostgreSQL Row Level Security policies
-- Role-based authorization
-- Foreign key constraints
-- Environment variables for project credentials
+**Note:** These are manual functional checks. An automated unit and integration test suite has not yet been implemented.
 
-## Known Limitations
+## 🔐 Security
 
-- No dedicated project editing screen
-- No pagination for large task lists
-- No email notification system
-- No dedicated team management interface
-- No automated test suite yet
+The application uses the following security measures:
 
-## AI Assistance Disclosure
+- Supabase Authentication for user authentication.
+- PostgreSQL Row Level Security policies for database access control.
+- Role-based authorization.
+- Foreign key constraints and database relationships.
+- Environment variables for application credentials.
+- Protected access to user and project data.
 
-AI assistance was used during development for guidance, debugging, and code suggestions. The implementation was reviewed and tested during development.
+## ⚠️ Known Limitations
 
-## Future Improvements
+- No pagination for large task lists.
+- No email notification system.
+- No dedicated interface for managing user roles.
+- No automated unit or integration test suite.
 
-- Task editing and advanced management
-- Team management interface
-- Notifications and reminders
-- Automated unit and integration tests
-- Deployment and production monitoring
+## 🔮 Future Improvements
 
-## Author
+- Advanced task filtering, sorting, and pagination.
+- Email notifications and task reminders.
+- Dedicated team and user management.
+- Automated testing.
+- Improved monitoring and production analytics.
 
-Developed as part of the DevTech Full Stack Development Intern Ability Assessment.
+## 🤖 AI Assistance Disclosure
+
+AI assistance was used during development for technical guidance, debugging, and code suggestions. The implementation was reviewed and manually tested during development.
+
+## 👨‍💻 Author
+
+**Vaidik Choudhary**
+
+Developed as part of the **DevTech Full Stack Development Intern Ability Assessment**.
+
+---
+
+*TaskFlow – Organize projects. Assign tasks. Track progress.*
