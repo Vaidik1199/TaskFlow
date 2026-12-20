@@ -1,36 +1,146 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# TaskFlow – Task & Team Collaboration Management
 
-First, run the development server:
+TaskFlow is a full-stack web application designed to help teams organize projects, assign tasks, and track work progress through a role-based dashboard.
+
+## Features
+
+- User registration and login
+- Role-based access for Admin, Manager, and Team Member
+- Dashboard with project and task statistics
+- Create and delete projects
+- Create and assign tasks to team members
+- Update task status (Pending, In Progress, Completed)
+- Search and filter tasks
+- Set task due dates
+- Responsive dashboard interface
+- Protected data access using Supabase Row Level Security (RLS)
+
+## Technology Stack
+
+**Frontend**
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Lucide React
+
+**Backend and Database**
+- Supabase Authentication
+- Supabase PostgreSQL
+- Supabase Row Level Security
+
+## User Roles
+
+| Role | Permissions |
+|---|---|
+| Administrator | Manage projects, create and assign tasks, manage users |
+| Manager | Manage projects and tasks, assign tasks |
+| Team Member | View assigned tasks and update task status |
+
+## Database Structure
+
+The application uses three main tables:
+
+### profiles
+- id – Primary key linked to Supabase Auth users
+- full_name – User's name
+- role – User role
+- created_at – Account creation timestamp
+
+### projects
+- id – Primary key
+- name – Project name
+- description – Project description
+- status – Project status
+- created_by – User who created the project
+- created_at – Creation timestamp
+
+### tasks
+- id – Primary key
+- title – Task title
+- description – Task description
+- project_id – Foreign key referencing projects
+- assigned_to – Foreign key referencing profiles
+- created_by – User who created the task
+- status – Task progress status
+- due_date – Task deadline
+- created_at – Creation timestamp
+
+## Project Setup
+
+### Prerequisites
+- Node.js
+- npm
+- Supabase account
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd taskflow
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_PROJECT_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+```
+
+Add your own Supabase project credentials. Never commit environment files or secret keys.
+
+### Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Testing Performed
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- User registration and login
+- Project creation and deletion
+- Task creation and assignment
+- Task status updates by team members
+- Role-based interface permissions
+- Dashboard statistics
+- Task search and filtering
 
-## Learn More
+## Security
 
-To learn more about Next.js, take a look at the following resources:
+- Supabase Authentication for user authentication
+- PostgreSQL Row Level Security policies
+- Role-based authorization
+- Foreign key constraints
+- Environment variables for project credentials
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Known Limitations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- No dedicated project editing screen
+- No pagination for large task lists
+- No email notification system
+- No dedicated team management interface
+- No automated test suite yet
 
-## Deploy on Vercel
+## AI Assistance Disclosure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+AI assistance was used during development for guidance, debugging, and code suggestions. The implementation was reviewed and tested during development.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Future Improvements
+
+- Task editing and advanced management
+- Team management interface
+- Notifications and reminders
+- Automated unit and integration tests
+- Deployment and production monitoring
+
+## Author
+
+Developed as part of the DevTech Full Stack Development Intern Ability Assessment.
